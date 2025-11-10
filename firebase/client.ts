@@ -14,7 +14,8 @@ const firebaseConfig = {
   measurementId: "G-QLNBQ6JKFW"
 };
 
-const app = !getApps.length ? initializeApp(firebaseConfig) : getApp();
+// Ensure we call getApps() (function) not access property, preventing undefined behavior.
+const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 
 
 export const auth = getAuth(app);
